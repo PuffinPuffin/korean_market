@@ -1,0 +1,20 @@
+[project]
+name = "korean_market"
+version = "0.1.0"
+description = "금융위원회(data.go.kr) V3 증권·주식·상장·발행 OpenAPI MCP 서버"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.2.0,<2.0.0",
+    "httpx>=0.27.0",
+    "truststore>=0.10.0",
+]
+
+[project.scripts]
+korean_market = "server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["server.py"]
